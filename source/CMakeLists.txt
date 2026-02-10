@@ -28,10 +28,20 @@ execute_process(
     OUTPUT_STRIP_TRAILING_WHITESPACE)
 
 
+# add seqan3 to search path
+list(APPEND CMAKE_PREFIX_PATH "../lib/seqan3/build_system")
+
+# require seqan3 with a version between >=3.0.0 and <4.0.0
+find_package (seqan3 3.0 REQUIRED)
+
+
 # Shared interface
 add_library ("${PROJECT_NAME}_interface" INTERFACE)
+target_link_libraries ("${PROJECT_NAME}_interface" INTERFACE seqan3::seqan3)
 target_include_directories ("${PROJECT_NAME}_interface" INTERFACE ../include)
- 
+target_include_directories ("${PROJECT_NAME}_interface" INTERFACE ../lib/robin-hood-hashing/src/include)
+
+
 # build app with seqan3
 add_executable ("${PROJECT_NAME}" main.cpp)
 target_link_libraries ("${PROJECT_NAME}" PUBLIC "${PROJECT_NAME}_interface")

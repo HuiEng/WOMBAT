@@ -32,6 +32,7 @@ main_func_t wombat_main;
 main_func_t search_main;
 main_func_t search_sec_main;
 main_func_t search_wombat_main;
+main_func_t build_partition_main;
 main_func_t sos;
 
 struct cmd_func
@@ -49,6 +50,7 @@ cmd_func cmd_list[] = {
     {"search", &search_main},
     {"search_sec", &search_sec_main},
     {"search_wombat", &search_wombat_main},
+    {"build", &build_partition_main},
 
     /* help in all its form. Must be first non-command */
     {"help", &sos},
